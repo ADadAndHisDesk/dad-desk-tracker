@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donation Tracker | A Dad and His Desk</title>
 <meta name="description" content="The official Donation Tracker for A Dad and His Desk. Every donation logged, invested at the Desk buy, and tracked in the open.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Dad and His Desk">
+<meta property="og:title" content="Donation Tracker | A Dad and His Desk">
+<meta property="og:description" content="Every donation logged, invested at the Desk buy, and tracked in the open.">
+<meta property="og:url" content="https://dad-desk-tracker.pages.dev/">
+<meta property="og:image" content="https://dad-desk-tracker.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Donation Tracker | A Dad and His Desk">
+<meta name="twitter:description" content="Every donation logged, invested at the Desk buy, and tracked in the open.">
+<meta name="twitter:image" content="https://dad-desk-tracker.pages.dev/og-image.png">
 <style>
   :root{--navy:#0b1a2e;--navy2:#0e2238;--brass:#c9a86a;--brass-dark:#8a6d2f;--paper:#f4f1ea;--ink:#14243a;--muted:#6b7280;--green:#1e7a3c;--line:#e3ddcb}
   *{box-sizing:border-box}
@@ -37,6 +47,13 @@
   .desk .lbl{color:var(--brass);font-weight:800;letter-spacing:1.5px;font-size:12.5px}
   .bar{height:7px;background:#24344d;border-radius:4px;margin-top:8px}
   .bar i{display:block;height:7px;background:var(--brass);border-radius:4px}
+  .goalbar{height:8px;background:#eee7d2;border-radius:4px;margin:5px 0 13px}
+  .goalbar i{display:block;height:8px;background:var(--brass);border-radius:4px}
+  .goal{display:flex;justify-content:space-between;font-size:13.5px}
+  .video{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .share{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+  .share img{width:110px;height:110px}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.5}
   .step b{color:var(--brass-dark)}
@@ -64,6 +81,7 @@
   <a href="#how">HOW IT WORKS</a>
   <a href="#inside">INSIDE THE DESK</a>
   <a href="#donate">DONATE</a>
+  <a href="bookshelf.html">BOOKS</a>
 </nav>
 <main id="tracker">
   <div class="totals">
@@ -73,6 +91,16 @@
     <div class="tile"><b>$26.99</b><span>VALUE NOW</span></div>
   </div>
   <p class="small" style="text-align:center">Invested value as of the last market refresh, Nov 30, 2026. Page updated Nov 30, 2026.</p>
+
+  <h2>NEXT MILESTONES</h2>
+  <div class="card" style="padding:13px 13px 2px">
+    <div class="goal"><span>First $100 invested</span><b>$26.87 of $100</b></div>
+    <div class="goalbar"><i style="width:26.87%"></i></div>
+    <div class="goal"><span>First $1 a year in dividends</span><b>$0.47 of $1.00 a year</b></div>
+    <div class="goalbar"><i style="width:47%"></i></div>
+    <div class="goal"><span>First $10 a year in dividends</span><b>$0.47 of $10.00 a year</b></div>
+    <div class="goalbar"><i style="width:4.7%"></i></div>
+  </div>
 
   <h2>THE LEDGER</h2>
   <div class="card">
@@ -85,11 +113,16 @@
   <div class="desk" id="inside">
     <span class="lbl">INSIDE THE DESK</span><br>
     Next Desk Buy: <b>weekdays, 10:05 AM ET</b> · nothing waiting right now<br>
-    
+    <span id="cd" style="color:#8fa1b8"></span><br>
+
     Desk Queue: <b>1. TMUS 61.2 &nbsp; 2. BKNG 57.1 &nbsp; 3. NXPI &nbsp; 4. SCHW &nbsp; 5. VZ</b> <span style="color:#8fa1b8">(queue as of the Nov 27 close, scores shown only where verified)</span><br>
     Building the Database: <b>94.9%</b> · 4,101 of 4,320
     <div class="bar"><i style="width:94.9%"></i></div>
   </div>
+
+  <h2>WATCH THE BUY</h2>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Y0gv2mC5nJI" title="$15 Bought TMUS at $167.49. The Fill Is In." loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="small" style="text-align:center">$15 Bought TMUS at $167.49. The Fill Is In.</p>
 
   <h2>HOW IT WORKS</h2>
   <div class="steps" id="how">
@@ -104,7 +137,13 @@
     <div class="dcard"><b>USDC on Solana</b><br>Send USDC only on the Solana network.<br><span class="small">GpMtffyHY3C7jeMMhNWxfFM78TFBhAda4iAKy2oRmarp</span><br><button onclick="copyText('GpMtffyHY3C7jeMMhNWxfFM78TFBhAda4iAKy2oRmarp',this)">Copy address</button></div>
     <div class="dcard"><b>Bitcoin</b><br>Send BTC only on the Bitcoin network.<br><span class="small">38f7A2jN92D27jXcFqAZhM358qB63ieuVi</span><br><button class="btn btc" style="border:none" onclick="copyText('38f7A2jN92D27jXcFqAZhM358qB63ieuVi',this)">Copy address</button></div>
   </div>
-  <p class="small">Donations of $5 and over are logged and counted on this tracker. Allow a few minutes for a donation to show up here.</p>
+  <p class="small">Donations of $5 and over are logged and counted on this tracker. Allow a few minutes for a donation to show up here. Want to back the Desk every month? Cash App lets you schedule a repeating payment, and even $5 a month goes to work at the next buy.</p>
+
+  <h2>SHARE THE TRACKER</h2>
+  <div class="share">
+    <img src="qr.png" alt="QR code for the Donation Tracker">
+    <div style="font-size:13.5px;line-height:1.55">Point a camera at the code, or send this link to someone who should see the Desk work:<br><b>dad-desk-tracker.pages.dev</b><br><button onclick="copyText('https://dad-desk-tracker.pages.dev',this)">Copy link</button></div>
+  </div>
 
   <h2>THE BUILDERS</h2>
   <div class="card">
@@ -119,6 +158,9 @@
 </footer>
 <script>
 function copyText(t,el){navigator.clipboard&&navigator.clipboard.writeText(t);var o=el.textContent;el.textContent='Copied';setTimeout(function(){el.textContent=o},1600)}
+function nextBuy(){var now=new Date();var ny=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));var t=new Date(ny);t.setHours(10,5,0,0);if(ny>=t)t.setDate(t.getDate()+1);while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);return t-ny}
+function tickCd(){var el=document.getElementById('cd');if(!el)return;var ms=nextBuy();var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;el.textContent='The gate opens in '+(d>0?d+'d ':'')+h+'h '+m+'m '+s+'s.'}
+tickCd();setInterval(tickCd,1000);
 </script>
 </body>
 </html>
