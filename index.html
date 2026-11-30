@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donation Tracker | A Dad and His Desk</title>
+<meta name="description" content="The official Donation Tracker for A Dad and His Desk. Every donation logged, invested at the Desk buy, and tracked in the open.">
+<style>
+  :root{--navy:#0b1a2e;--navy2:#0e2238;--brass:#c9a86a;--brass-dark:#8a6d2f;--paper:#f4f1ea;--ink:#14243a;--muted:#6b7280;--green:#1e7a3c;--line:#e3ddcb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+  header{background:var(--navy);color:#fff;text-align:center;padding:28px 16px 20px;border-bottom:3px solid var(--brass)}
+  .seal{width:64px;height:64px;margin:0 auto 10px;border:2px solid var(--brass);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brass);font-weight:800;font-size:23px}
+  h1{margin:0;font-size:26px;letter-spacing:.4px}
+  .sub{color:var(--brass);letter-spacing:3px;font-size:12px;margin-top:4px}
+  .tag{color:#b8c4d4;font-size:13.5px;margin-top:8px}
+  .badge{display:inline-block;margin-top:10px;border:1px solid var(--brass);color:var(--brass);border-radius:999px;padding:3px 12px;font-size:11.5px;letter-spacing:1px}
+  nav{display:flex;background:var(--navy2);border-bottom:1px solid rgba(201,168,106,.35)}
+  nav a{flex:1;text-align:center;padding:10px 2px;color:#dbe4ef;text-decoration:none;font-size:12.5px;letter-spacing:1px}
+  nav a.on{color:var(--brass);font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:18px 16px 8px}
+  .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+  .tile b{display:block;font-size:21px}
+  .tile span{font-size:11px;color:var(--muted);letter-spacing:1px}
+  h2{font-size:14px;letter-spacing:1.5px;color:var(--brass-dark);margin:20px 0 8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;border-bottom:1px solid #eee7d2;font-size:14px}
+  .row:last-child{border-bottom:none}
+  .row .r{text-align:right;white-space:nowrap}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+  .wait{background:#fdf3d7;color:var(--brass-dark)}
+  .inv{background:#e2f3e7;color:var(--green)}
+  .small{color:var(--muted);font-size:12.5px}
+  .desk{background:var(--navy);color:#dbe4ef;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.65}
+  .desk b{color:#fff}
+  .desk .lbl{color:var(--brass);font-weight:800;letter-spacing:1.5px;font-size:12.5px}
+  .bar{height:7px;background:#24344d;border-radius:4px;margin-top:8px}
+  .bar i{display:block;height:7px;background:var(--brass);border-radius:4px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.5}
+  .step b{color:var(--brass-dark)}
+  .donate{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .dcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+  .dcard b{font-size:14px}
+  button,.btn{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px 13px;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn.cash{background:#00a651}
+  .btn.btc{background:#e07b24}
+  footer{max-width:860px;margin:0 auto;padding:6px 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.6}
+  footer .links a{color:var(--navy);font-weight:600;text-decoration:none}
+  @media(max-width:640px){.totals{grid-template-columns:1fr 1fr}.steps,.donate{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="seal">D</div>
+  <h1>A DAD AND HIS DESK</h1>
+  <div class="sub">DONATION TRACKER</div>
+  <div class="tag">Building Passive Income. Every donation tracked in the open.</div>
+  <div class="badge">THE ONLY OFFICIAL TRACKER FOR A DAD AND HIS DESK</div>
+</header>
+<nav>
+  <a class="on" href="#tracker">TRACKER</a>
+  <a href="#how">HOW IT WORKS</a>
+  <a href="#inside">INSIDE THE DESK</a>
+  <a href="#donate">DONATE</a>
+</nav>
+<main id="tracker">
+  <div class="totals">
+    <div class="tile"><b>$26.87</b><span>DONATED</span></div>
+    <div class="tile"><b>$11.87</b><span>INVESTED</span></div>
+    <div class="tile"><b>$15.00</b><span>WAITING</span></div>
+    <div class="tile"><b>$12.12</b><span>VALUE NOW</span></div>
+  </div>
+  <p class="small" style="text-align:center">Invested value as of the last market refresh, Nov 27, 2026. Page updated Nov 29, 2026.</p>
+
+  <h2>THE LEDGER</h2>
+  <div class="card">
+    <div class="row"><span><b>Anonymous</b> · Nov 28, 2026<br><span class="small">Coinbase USDC</span></span><span class="r"><b>$10.00</b><br><span class="pill wait">Waiting for desk buy</span></span></div>
+    <div class="row"><span><b>JTD</b> · Nov 28, 2026<br><span class="small">Coinbase USDC</span></span><span class="r"><b>$5.00</b><br><span class="pill wait">Waiting for desk buy</span></span></div>
+    <div class="row"><span><b>best of luck</b> · Nov 23, 2026<br><span class="small">BKNG · 0.08065 shares at $147.17</span></span><span class="r"><b>$11.87</b><br><span class="pill inv">Invested · worth $12.12</span></span></div>
+  </div>
+
+  <h2>INSIDE THE DESK</h2>
+  <div class="desk" id="inside">
+    <span class="lbl">INSIDE THE DESK</span><br>
+    Next Desk Buy: <b>Mon Nov 30, 10:05 AM ET</b> · $15.00 waiting to go to work<br>
+    Desk Queue: <b>1. TMUS 61.2 &nbsp; 2. BKNG 57.1 &nbsp; 3. NXPI &nbsp; 4. SCHW &nbsp; 5. VZ</b> <span style="color:#8fa1b8">(queue as of the Nov 27 close, scores shown only where verified)</span><br>
+    Building the Database: <b>93.9%</b> · 4,056 of 4,320
+    <div class="bar"><i style="width:93.9%"></i></div>
+  </div>
+
+  <h2>HOW IT WORKS</h2>
+  <div class="steps" id="how">
+    <div class="step"><b>1. It lands.</b><br>A donation arrives and is logged here with the amount and the name the donor asked to show, or Anonymous.</div>
+    <div class="step"><b>2. The Desk buys.</b><br>At the next weekday 10:05 AM ET buy, the Desk puts it into its top pick on the data. Over $50, it splits across picks.</div>
+    <div class="step"><b>3. It stays tracked.</b><br>The row follows it from there: shares, price paid, worth now, and dividends. Donation buys are never sold.</div>
+  </div>
+
+  <h2>DONATE</h2>
+  <div class="donate" id="donate">
+    <div class="dcard"><b>Cash App</b><br>$Adadandhisdesk<br><a class="btn cash" href="https://cash.app/$Adadandhisdesk">Donate with Cash App</a></div>
+    <div class="dcard"><b>USDC on Solana</b><br>Send USDC only on the Solana network.<br><span class="small">GpMtffyHY3C7jeMMhNWxfFM78TFBhAda4iAKy2oRmarp</span><br><button onclick="copyText('GpMtffyHY3C7jeMMhNWxfFM78TFBhAda4iAKy2oRmarp',this)">Copy address</button></div>
+    <div class="dcard"><b>Bitcoin</b><br>Send BTC only on the Bitcoin network.<br><span class="small">38f7A2jN92D27jXcFqAZhM358qB63ieuVi</span><br><button class="btn btc" style="border:none" onclick="copyText('38f7A2jN92D27jXcFqAZhM358qB63ieuVi',this)">Copy address</button></div>
+  </div>
+  <p class="small">Donations of $5 and over are logged and counted on this tracker. Allow a few minutes for a donation to show up here.</p>
+
+  <h2>THE BUILDERS</h2>
+  <div class="card">
+    <div class="row"><span><b>best of luck</b></span><span class="r">$11.87 · BKNG</span></div>
+    <div class="row"><span><b>JTD</b></span><span class="r">$5.00 · waiting</span></div>
+  </div>
+</main>
+<footer>
+  <p class="links">Watch the Desk: <a href="https://www.youtube.com/@ADadAndHisDesk">YouTube</a> · <a href="https://www.facebook.com/ADadAndHisDesk">Facebook</a> · <a href="https://www.instagram.com/adadandhisdesk">Instagram</a></p>
+  <p><b>Gift terms.</b> A donation is a voluntary, non-refundable personal gift. It gives no ownership, shares, account, or claim on any stock, dividend, or return. Stocks are bought and held personally by the owner. This tracker is transparency, not an investment account.</p>
+  <p>Not financial advice. The Desk shares its research and what it does with donation money, nothing here is a recommendation for anyone else.</p>
+</footer>
+<script>
+function copyText(t,el){navigator.clipboard&&navigator.clipboard.writeText(t);var o=el.textContent;el.textContent='Copied';setTimeout(function(){el.textContent=o},1600)}
+</script>
+</body>
+</html>
